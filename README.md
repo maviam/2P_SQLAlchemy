@@ -1,7 +1,7 @@
 # 2P_SQLAlchemy
 
 # Criar um ambiente virtual
-Codespace -> python -m venv nome_ambiente_virtual
+Codespace -> python -m venv nome_ambiente_virtual(venv)
 VS Code -> py -m venv nome_ambiente_virtual
 
 # Ativar o ambiente virtual
@@ -33,9 +33,15 @@ alembic init alembic
 
 # Configurar o alembic.ini com a base de dados que vai ficar associada
 # Configurar env.py
+    # Por baixo das importações
+    import sys, os
+    sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),"..")))
+    # Metadata
+    from models import Base
+    target_metadata = Base.metadata
 
 # Criar o ficheiro de configuração
-alembic revision --autogenerate -m "Create tables"
+alembic revision --autogenerate -m "Mensagem explicativa"
 # Migrar para a base de dados
 alembic upgrade head
 

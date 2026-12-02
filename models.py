@@ -18,7 +18,7 @@ class User(Base):
     active = Column("active",Boolean,default=True)
     admin = Column("admin",Boolean,default=False)
 
-    def __init__(self,username,position,active=True,admin=False):
+    def __init__(self,username,position="Technical Worker",active=True,admin=False):
         self.username = username
         self.position = position
         self.active = active
@@ -39,3 +39,4 @@ class Task(Base):
         self.start_date = start_date
         self.user = user
         self.state = state
+

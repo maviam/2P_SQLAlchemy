@@ -1,0 +1,3 @@
+venv
+tasks.db
+alembic/versions/__pycache__
